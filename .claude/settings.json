@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SubagentStart": [
+      { "hooks": [{ "type": "command", "command": "f=\"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilador.sh\"; [ ! -f \"$f\" ] || sh \"$f\"; exit 0", "timeout": 10 }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "command", "command": "f=\"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilador.sh\"; [ ! -f \"$f\" ] || sh \"$f\"; exit 0", "timeout": 10 }] }
+    ]
+  }
+}
