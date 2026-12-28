@@ -78,6 +78,17 @@ Pick an organizational style for the vault via `bash bin/setup-mode.sh`. Four mo
 
 After staging changes for a non-trivial workstream but BEFORE running `git commit`, dispatch the `verifier` agent (`agents/verifier.md`). It reads `git diff --cached`, applies the /best-practices six-cut + agent kernel, and returns findings in four tiers (BLOCKER / HIGH / MEDIUM / LOW) with file:line citations. The agent has read-only tools (Read, Grep, Glob, Bash) — it can inspect but never modify, so its output is purely advisory. This closes the loop the v1.7 audit revealed: code went worker → commit with no separate verifier pass, which is how BLOCKER B1 (data-egress consent gap) slipped through. See `docs/audits/v1.7.0-audit-2026-05-17.md` §10 for the retrospective.
 
+## Equipo de agentes
+
+Definido en `.claude/`. Tú diriges: piensas, planeas y resuelves lo difícil.
+
+- Para leer muchos archivos, envía a `Explore` (Haiku).
+- Cuando el usuario diga «impleméntalo», pasa el plan aprobado a `programador` (Sonnet).
+- Si un error saldría caro, envía a `revisor` (Sonnet) y comprueba tú lo que encuentre.
+- Lo pequeño hazlo tú, sin delegar.
+- `/orquestar [tarea]` recorre todo el proceso. `/nuevo-proyecto` prepara la carpeta actual; para usarlo en otros proyectos, el equipo debe estar también en `~/.claude/`.
+- En este vault la memoria del proyecto es `wiki/`: usa `/save` para anotar decisiones (requiere el plugin instalado; si no, edita `wiki/`). El repositorio es público, así que nunca guardes claves ni datos privados.
+
 ## MCP (Optional)
 
 If you configured the MCP server, Claude can read and write vault notes directly.
